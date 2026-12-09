@@ -25,6 +25,7 @@
     --accent: #8b7bff;
     --accent-2: #3fd6c4;
     --price: #ffffff;
+    --logo: #6ea0ff;   /* the Antimatter atom's ring, as in the scheduler's "powered with antimatter" badge */
     --radius: 18px;
   }
   * { box-sizing: border-box; }
@@ -43,7 +44,7 @@
   header { padding: 22px 0; }
   header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
-  .brand svg { width: 28px; height: 28px; }
+  .brand svg { width: 27px; height: 27px; }   /* 3px per logo pixel keeps the pixel art crisp */
   nav a { color: var(--muted); text-decoration: none; font-size: 15px; margin-left: 22px; }
   nav a:hover { color: var(--text); }
 
@@ -143,12 +144,7 @@
 <header>
   <div class="wrap">
     <a class="brand" href="/" aria-label="Antimatter Software home">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#3fd6c4"/></linearGradient></defs>
-        <ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="url(#g)" stroke-width="2" transform="rotate(30 16 16)"/>
-        <ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="url(#g)" stroke-width="2" transform="rotate(-30 16 16)"/>
-        <circle cx="16" cy="16" r="3.4" fill="#ecebf5"/>
-      </svg>
+      <svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="3" width="1" height="1" fill="var(--logo)"/><rect x="2" y="2" width="1" height="1" fill="var(--logo)"/><rect x="2" y="5" width="1" height="1" fill="var(--logo)"/><rect x="2" y="6" width="1" height="1" fill="var(--logo)"/><rect x="3" y="1" width="1" height="1" fill="var(--logo)"/><rect x="3" y="7" width="1" height="1" fill="var(--logo)"/><rect x="4" y="1" width="1" height="1" fill="var(--logo)"/><rect x="4" y="7" width="1" height="1" fill="var(--logo)"/><rect x="5" y="1" width="1" height="1" fill="var(--logo)"/><rect x="5" y="7" width="1" height="1" fill="var(--logo)"/><rect x="6" y="2" width="1" height="1" fill="var(--logo)"/><rect x="6" y="3" width="1" height="1" fill="var(--logo)"/><rect x="6" y="6" width="1" height="1" fill="var(--logo)"/><rect x="7" y="5" width="1" height="1" fill="var(--logo)"/><rect x="3" y="4" width="1" height="1" fill="currentColor"/><rect x="4" y="3" width="1" height="1" fill="currentColor"/><rect x="4" y="4" width="1" height="1" fill="currentColor"/><rect x="4" y="5" width="1" height="1" fill="currentColor"/><rect x="5" y="4" width="1" height="1" fill="currentColor"/></svg>
       Antimatter Software
     </a>
     <nav>
