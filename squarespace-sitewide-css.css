@@ -1,0 +1,3 @@
+/* Squarespace site-wide Custom CSS (Website > Custom Code > Custom CSS).
+   Hides the cart icon everywhere except the Store page and product pages. */
+body:not(.collection-type-products) .header-actions-action--cart { display: none !important; }

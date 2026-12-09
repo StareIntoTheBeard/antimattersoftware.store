@@ -5,6 +5,12 @@
   .header-title-logo a.am-brand { display: inline-flex; align-items: center; gap: .5em;
     font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em; text-decoration: none; color: inherit; white-space: nowrap; }
   .header-title-logo a.am-brand svg { width: 1.6em; height: 1.6em; flex: none; }
+  /* Hide the agency's menu, mobile menu button and social icons on store pages */
+  .header-nav, .header-burger, .header-burger-btn, .header-actions-action--social { display: none !important; }
+  /* Antimatter blue Buy button */
+  .sqs-add-to-cart-button.sqs-button-element--primary {
+    background-color: #2563eb !important; border-color: #2563eb !important; color: #fff !important; }
+  .sqs-add-to-cart-button.sqs-button-element--primary:hover { background-color: #1d4ed8 !important; border-color: #1d4ed8 !important; }
 </style>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
