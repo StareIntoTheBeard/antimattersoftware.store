@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>NotchHider</title>
+    <item>
+      <title>Version 1.2.0</title>
+      <pubDate>Thu, 10 Dec 2026 03:30:58 +0000</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/StareIntoTheBeard/antimattersoftware.store/releases/download/notchhider-v1.2.0/NotchHider.zip" type="application/octet-stream" sparkle:edSignature="2NHLGrrCuXNJ3njKE8CkMeLoIw+mjOXe77qcwTY1fpQrbQ2BkqOpmqsuU3K7+a0LVM7gC6fug1eKhIcWNnuRAQ==" length="1192304"/>
+    </item>
+  </channel>
+</rss>
