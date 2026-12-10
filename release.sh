@@ -3,6 +3,12 @@
 #
 #   bash release.sh                 # all five apps, then the bundle
 #   bash release.sh MyMirror        # just one app (the bundle is rebuilt from whatever is in dist/)
+#   PUBLISH=1 bash release.sh MyMirror   # also upload the zip to GitHub Releases and update
+#                                        # appcast/<app>.xml so installed copies offer the update
+#
+# Before publishing, bump VERSION and BUILD at the top of the app's build.sh.
+# The Sparkle update-signing key is in the login keychain (account "antimatter";
+# see shared/sparkle.sh for the tools). Without it, installed apps reject updates.
 #
 # Needs the "Developer ID Application" certificate in the login keychain and the
 # notarytool keychain profile below (xcrun notarytool store-credentials).
@@ -15,6 +21,9 @@ PROJECTS="${PROJECTS:-$HOME/Projects}"
 # NotchHider is built from this checkout (override if it moves).
 NOTCHHIDER="${NOTCHHIDER:-$PROJECTS/notchhider}"
 DIST="$PWD/dist"
+PUBLISH="${PUBLISH:-0}"
+RELEASE_REPO="${RELEASE_REPO:-StareIntoTheBeard/antimattersoftware.store}"
+. shared/sparkle.sh
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$DIST"
@@ -43,6 +52,55 @@ sign() {   # sign <bundle> <app name>
   codesign --force --timestamp --options runtime ${ent:+--entitlements "$ent"} --sign "$IDENTITY" "$1"
 }
 
+sign_sparkle() {  # sign_sparkle <app>: Sparkle's helpers, inside out, as Sparkle's docs describe
+  local fw="$1/Contents/Frameworks/Sparkle.framework"
+  [ -d "$fw" ] || return 0
+  local cs=(codesign --force --timestamp --options runtime --sign "$IDENTITY")
+  "${cs[@]}" "$fw/Versions/B/XPCServices/Installer.xpc"
+  "${cs[@]}" --preserve-metadata=entitlements "$fw/Versions/B/XPCServices/Downloader.xpc"
+  "${cs[@]}" "$fw/Versions/B/Autoupdate"
+  "${cs[@]}" "$fw/Versions/B/Updater.app"
+  "${cs[@]}" "$fw"
+}
+
+publish() {  # publish <app name> <zip>: GitHub release + appcast entry
+  local name=$1 zip=$2 lower plist ver build minos tag url sig
+  lower=$(echo "$name" | tr '[:upper:]' '[:lower:]')
+  plist="$DIST/$name.app/Contents/Info.plist"
+  ver=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$plist")
+  build=$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$plist")
+  minos=$(/usr/libexec/PlistBuddy -c "Print LSMinimumSystemVersion" "$plist" 2>/dev/null || echo 13.0)
+  tag="$lower-v$ver"
+  if gh release view "$tag" -R "$RELEASE_REPO" >/dev/null 2>&1; then
+    gh release upload "$tag" "$zip" --clobber -R "$RELEASE_REPO"
+  else
+    gh release create "$tag" "$zip" -R "$RELEASE_REPO" --title "$name $ver" --notes "$name $ver"
+  fi
+  url="https://github.com/$RELEASE_REPO/releases/download/$tag/$name.zip"
+  sig=$("$SPARKLE_DIR/bin/sign_update" --account antimatter "$zip")   # sparkle:edSignature="..." length="..."
+  mkdir -p appcast
+  cat > "appcast/$lower.xml" <<XML
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>$name</title>
+    <item>
+      <title>Version $ver</title>
+      <pubDate>$(LC_ALL=C date -u "+%a, %d %b %Y %H:%M:%S +0000")</pubDate>
+      <sparkle:version>$build</sparkle:version>
+      <sparkle:shortVersionString>$ver</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>$minos</sparkle:minimumSystemVersion>
+      <enclosure url="$url" type="application/octet-stream" $sig/>
+    </item>
+  </channel>
+</rss>
+XML
+  git add "appcast/$lower.xml"
+  git commit -q -m "$name $ver appcast" -- "appcast/$lower.xml"
+  git push -q
+  echo "    published $url"
+}
+
 build() {  # build <app name> -> prints path to the built .app
   local name=$1
   case "$name" in
@@ -66,6 +124,7 @@ for name in "${APPS[@]}"; do
   if [ -d "$app/Contents/Helpers" ]; then
     for h in "$app"/Contents/Helpers/*.app; do sign "$h" "$(basename "$h" .app)"; done
   fi
+  sign_sparkle "$app"
   sign "$app" "$name"
   codesign --verify --deep --strict "$app"
   ditto -c -k --keepParent "$app" "$WORK/$name-notarize.zip"
@@ -76,6 +135,7 @@ for name in "${APPS[@]}"; do
   ditto -c -k --keepParent "$app" "$DIST/$name.zip"
   rm -rf "$DIST/$name.app"; ditto "$app" "$DIST/$name.app"
   echo "    $DIST/$name.zip"
+  if [ "$PUBLISH" = 1 ]; then publish "$name" "$DIST/$name.zip"; fi
 done
 
 # The bundle: all five notarized apps in one zip.
