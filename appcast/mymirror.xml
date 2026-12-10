@@ -3,12 +3,12 @@
   <channel>
     <title>MyMirror</title>
     <item>
-      <title>Version 1.1</title>
-      <pubDate>Thu, 10 Dec 2026 03:32:23 +0000</pubDate>
-      <sparkle:version>2</sparkle:version>
-      <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+      <title>Version 1.1.1</title>
+      <pubDate>Thu, 10 Dec 2026 05:46:59 +0000</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>1.1.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://github.com/StareIntoTheBeard/antimattersoftware.store/releases/download/mymirror-v1.1/MyMirror.zip" type="application/octet-stream" sparkle:edSignature="bVpu6wdyp/LLLVmVK5YFQmdbPLE23FXP572+UTrXHm2+U6xaRS8/qLgNDR2qSS11HvBklEM1YPv01H4mJRVZAg==" length="2399994"/>
+      <enclosure url="https://github.com/StareIntoTheBeard/antimattersoftware.store/releases/download/mymirror-v1.1.1/MyMirror.zip" type="application/octet-stream" sparkle:edSignature="zLCUZEWoDb1eMPk0Thtk3hEYV/n+/x4yFvhW7nQmkgXmxKz4gTErTsIinoPMhRH1jTSzy2OyfDrLwaiaMUjIDg==" length="2400016"/>
     </item>
   </channel>
 </rss>
