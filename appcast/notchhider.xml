@@ -3,12 +3,12 @@
   <channel>
     <title>NotchHider</title>
     <item>
-      <title>Version 1.2.0</title>
-      <pubDate>Thu, 10 Dec 2026 03:30:58 +0000</pubDate>
-      <sparkle:version>3</sparkle:version>
-      <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+      <title>Version 1.2.1</title>
+      <pubDate>Thu, 10 Dec 2026 05:03:05 +0000</pubDate>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>1.2.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://github.com/StareIntoTheBeard/antimattersoftware.store/releases/download/notchhider-v1.2.0/NotchHider.zip" type="application/octet-stream" sparkle:edSignature="2NHLGrrCuXNJ3njKE8CkMeLoIw+mjOXe77qcwTY1fpQrbQ2BkqOpmqsuU3K7+a0LVM7gC6fug1eKhIcWNnuRAQ==" length="1192304"/>
+      <enclosure url="https://github.com/StareIntoTheBeard/antimattersoftware.store/releases/download/notchhider-v1.2.1/NotchHider.zip" type="application/octet-stream" sparkle:edSignature="mTwFCE/Q+c/Y0+4D+Gt+5pXmcns6AqcKJ32qa2+pB/GbS/S5AVQ697mohlZR1TT9ErmxoHlg+ksF+TvybO8CBw==" length="1190676"/>
     </item>
   </channel>
 </rss>
