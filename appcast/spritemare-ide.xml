@@ -3,12 +3,12 @@
   <channel>
     <title>Spritemare IDE</title>
     <item>
-      <title>Version 0.2.198</title>
-      <pubDate>Fri, 18 Dec 2026 10:37:53 +0000</pubDate>
-      <sparkle:version>202612180335</sparkle:version>
-      <sparkle:shortVersionString>0.2.198</sparkle:shortVersionString>
+      <title>Version 0.2.199</title>
+      <pubDate>Fri, 18 Dec 2026 19:33:07 +0000</pubDate>
+      <sparkle:version>202612181230</sparkle:version>
+      <sparkle:shortVersionString>0.2.199</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://github.com/StareIntoTheBeard/antimattersoftware.store/releases/download/spritemare-ide-v0.2.198-202612180335/SpritemareIDE.zip" type="application/octet-stream" sparkle:edSignature="gUEypuv4bNCSfz06FlJMYEZlDEFEiVPqhkOFaLvAgjFFKEFxOcANoXRf0amtgviAV3bO/FC0y1zP77bcSV9lBg==" length="7694691"/>
+      <enclosure url="https://github.com/StareIntoTheBeard/antimattersoftware.store/releases/download/spritemare-ide-v0.2.199-202612181230/SpritemareIDE.zip" type="application/octet-stream" sparkle:edSignature="z/JVoHr7Ez3kh2EVsXiTs6rpOPsEahTib5138iRgnW196rc8ft+dsTiAP/L7KX85Xh+YsQlwPvwpgh3+Kf1/Dw==" length="7705430"/>
     </item>
   </channel>
 </rss>
