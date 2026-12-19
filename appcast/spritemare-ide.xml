@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
-    <title>Spritemare IDE</title>
+    <title>Spritemare</title>
     <item>
-      <title>Version 0.2.220</title>
-      <pubDate>Sat, 19 Dec 2026 02:06:23 +0000</pubDate>
-      <sparkle:version>202612181903</sparkle:version>
-      <sparkle:shortVersionString>0.2.220</sparkle:shortVersionString>
+      <title>Version 0.2.238</title>
+      <pubDate>Sat, 19 Dec 2026 04:10:19 +0000</pubDate>
+      <sparkle:version>202612182107</sparkle:version>
+      <sparkle:shortVersionString>0.2.238</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://github.com/StareIntoTheBeard/antimattersoftware.store/releases/download/spritemare-ide-v0.2.220-202612181903/SpritemareIDE.zip" type="application/octet-stream" sparkle:edSignature="FjZCUWXn14ngr8xLcQXVs2pLDQBFJgF1eY0MYR5DdbBmi8O3fKb2msoD1j5I7GMzFmE4HLAimLUIrdQPgHeuDA==" length="8043127"/>
+      <enclosure url="https://github.com/StareIntoTheBeard/antimattersoftware.store/releases/download/spritemare-ide-v0.2.238-202612182107/SpritemareIDE.zip" type="application/octet-stream" sparkle:edSignature="JPwwuOYMLJ7lCS0XVD9Bypatc0lD0qKOSipcrfXP71Duo2tZUIUJgZyK/aAL6CGsGADvnqrEnmKTONBqTjMoAQ==" length="9821862"/>
     </item>
   </channel>
 </rss>
